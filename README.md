@@ -1,5 +1,16 @@
 # Praveen Kumar Cirasani: Portfolio
 
+**Live site (share this link): https://praveen-cirasani.github.io/praveen-portfolio/**
+
+| | |
+|---|---|
+| Live portfolio | https://praveen-cirasani.github.io/praveen-portfolio/ |
+| Resume (direct download) | https://praveen-cirasani.github.io/praveen-portfolio/Praveen_Cirasani_Resume.pdf |
+| Source code | https://github.com/Praveen-cirasani/praveen-portfolio |
+| Deploy status | https://github.com/Praveen-cirasani/praveen-portfolio/actions |
+
+Every push to `main` rebuilds and republishes the live site in about a minute.
+
 Static portfolio site built with [Astro](https://astro.build) 5, TypeScript and plain CSS. No client framework; a few small scripts handle the theme toggle, mobile menu and scroll reveal.
 
 ## Run
