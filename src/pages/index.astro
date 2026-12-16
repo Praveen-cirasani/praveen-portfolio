@@ -18,7 +18,7 @@ import { url } from '../lib/url';
           <h1 id="hero-title">{hero.headline}</h1>
           <p class="lead">{hero.intro}</p>
           <div class="btn-row">
-            <a class="btn primary" href={url(`/${profile.resumeFile}`)} download>Download Resume</a>
+            <a class="btn primary" href={url(`/${profile.resumeFile}`)} download={profile.resumeFile}>Download Resume</a>
             <a class="btn" href="#projects">View Projects</a>
             <a class="btn" href="#contact">Contact Me</a>
           </div>
@@ -209,7 +209,7 @@ import { url } from '../lib/url';
       <h2 id="resume-title">The one-page version</h2>
       <p class="lead">Everything above in a single page, for recruiters and hiring managers.</p>
       <div class="btn-row">
-        <a class="btn primary" href={url(`/${profile.resumeFile}`)} download>Download Resume (PDF)</a>
+        <a class="btn primary" href={url(`/${profile.resumeFile}`)} download={profile.resumeFile}>Download Resume (PDF)</a>
         <a class="btn" href={url(`/${profile.resumeFile}`)} target="_blank" rel="noopener">Open in browser</a>
       </div>
     </div>
@@ -222,10 +222,15 @@ import { url } from '../lib/url';
       <h2 id="contact-title">Let's talk</h2>
       <p class="lead">If you are hiring for full-stack or enterprise application roles, in any industry, email is the best way to reach me.</p>
       <div class="contact-links">
-        <a class="card" href={`mailto:${profile.email}`}><span class="k">Email</span><br /><span class="v">{profile.email}</span></a>
-        <a class="card" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><span class="k">LinkedIn</span><br /><span class="v">linkedin.com/in/praveen037</span></a>
-        <a class="card" href={profile.github} target="_blank" rel="noopener noreferrer"><span class="k">GitHub</span><br /><span class="v">github.com/Praveen-cirasani</span></a>
+        <a class="card" href={`mailto:${profile.email}?subject=${encodeURIComponent('Opportunity: Full-Stack Software Engineer')}`}><span class="k">Email</span><br /><span class="v">{profile.email}</span><span class="go">Click to write an email →</span></a>
+        <a class="card" href={profile.linkedin} target="_blank" rel="noopener noreferrer"><span class="k">LinkedIn</span><br /><span class="v">linkedin.com/in/praveen037</span><span class="go">Open profile →</span></a>
+        <a class="card" href={profile.github} target="_blank" rel="noopener noreferrer"><span class="k">GitHub</span><br /><span class="v">github.com/Praveen-cirasani</span><span class="go">Open profile →</span></a>
       </div>
+      <div class="btn-row" style="margin-top:20px">
+        <a class="btn" href={`https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}&su=${encodeURIComponent('Opportunity: Full-Stack Software Engineer')}`} target="_blank" rel="noopener noreferrer">Write in Gmail</a>
+        <button class="btn" type="button" id="copy-email" data-email={profile.email}>Copy email address</button>
+      </div>
+      <p class="muted" id="copy-status" role="status" aria-live="polite" style="margin-top:10px;min-height:1.5em"></p>
     </div>
   </section>
 </Base>
