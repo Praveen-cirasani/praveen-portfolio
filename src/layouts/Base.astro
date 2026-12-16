@@ -1,0 +1,138 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/profile';
+import { url } from '../lib/url';
+
+interface Props { title?: string; description?: string; path?: string }
+const { title = profile.title, description = profile.description, path = '' } = Astro.props;
+const canonical = new URL(path, profile.siteUrl).toString();
+const nav = [
+  ['about', 'About'],
+  ['skills', 'Skills'],
+  ['experience', 'Experience'],
+  ['projects', 'Projects'],
+  ['ai', 'AI'],
+  ['contact', 'Contact'],
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: 'Software Developer, Full Stack',
+  worksFor: { '@type': 'Organization', name: profile.employer },
+  address: { '@type': 'PostalAddress', addressLocality: 'Bangalore', addressCountry: 'IN' },
+  url: profile.siteUrl,
+  sameAs: [profile.linkedin, profile.github],
+  knowsAbout: ['Angular', 'Spring Boot', 'Healthcare IT', 'Kafka', 'PostgreSQL', 'MongoDB'],
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.setAttribute('data-theme', t);
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href={url('/')} aria-label={`${profile.name}, home`}>
+          <span class="mark" aria-hidden="true">PK</span>
+          <span>{profile.firstName} Cirasani</span>
+        </a>
+        <nav aria-label="Primary">
+          <div class="nav-links" id="nav-links">
+            {nav.map(([id, label]) => <a href={`${url('/')}#${id}`} data-nav={id}>{label}</a>)}
+          </div>
+        </nav>
+        <div class="nav-right">
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme" title="Switch theme">
+            <span aria-hidden="true" id="theme-icon">◐</span>
+          </button>
+          <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap row">
+        <span>© {new Date().getFullYear()} {profile.name}</span>
+        <span>Details are anonymized. No patient data, source code or internal systems are shown.</span>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const toggle = document.getElementById('theme-toggle');
+      toggle?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch {}
+      });
+
+      const menuBtn = document.getElementById('menu-btn');
+      const links = document.getElementById('nav-links');
+      const setMenu = (open: boolean) => {
+        links?.classList.toggle('open', open);
+        menuBtn?.setAttribute('aria-expanded', String(open));
+        menuBtn?.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      };
+      menuBtn?.addEventListener('click', () => setMenu(!links?.classList.contains('open')));
+      links?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setMenu(false); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+        }, { rootMargin: '0px 0px -8% 0px' });
+        reveals.forEach((el) => io.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('in'));
+      }
+
+      const navLinks = new Map<string, Element>();
+      document.querySelectorAll('[data-nav]').forEach((a) => navLinks.set(a.getAttribute('data-nav')!, a));
+      if ('IntersectionObserver' in window && navLinks.size) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            const a = navLinks.get(en.target.id);
+            if (!a) return;
+            if (en.isIntersecting) {
+              navLinks.forEach((x) => x.removeAttribute('aria-current'));
+              a.setAttribute('aria-current', 'true');
+            }
+          });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        navLinks.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+      }
+    </script>
+  </body>
+</html>

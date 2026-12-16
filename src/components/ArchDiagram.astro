@@ -1,0 +1,32 @@
+---
+import type { Layer } from '../data/projects';
+interface Props { layers: Layer[]; caption?: string }
+const { layers, caption = 'Generic, anonymized view. Real service names, topics and schemas are intentionally not shown.' } = Astro.props;
+---
+<figure class="arch" aria-label="Architecture overview">
+  {layers.map((l, i) => (
+    <>
+      <div class={`layer ${l.tone}`}>
+        <div class="lbl">{l.label}</div>
+        <ul class="nodes">{l.nodes.map((n) => <li>{n}</li>)}</ul>
+      </div>
+      {i < layers.length - 1 && <div class="link" aria-hidden="true">↕</div>}
+    </>
+  ))}
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .arch { margin: 0; display: grid; gap: 4px; }
+  .layer { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+  .lbl { font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .nodes { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .nodes li { padding: 6px 12px; border-radius: 8px; font-size: 0.9rem; background: var(--surface-2); border: 1px solid var(--border); }
+  .ui { border-left: 4px solid var(--accent); }
+  .svc { border-left: 4px solid #3b82f6; }
+  .bus { border-left: 4px solid #f59e0b; }
+  .data { border-left: 4px solid #8b5cf6; }
+  .link { text-align: center; color: var(--muted); line-height: 1; }
+  figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 10px; }
+  @media (max-width: 640px) { .layer { grid-template-columns: 1fr; gap: 8px; } }
+</style>

@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import FlowDiagram from '../../components/FlowDiagram.astro';
+import ArchDiagram from '../../components/ArchDiagram.astro';
+import { projects, involvementLabels } from '../../data/projects';
+import { profile } from '../../data/profile';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({
+    params: { slug: p.slug },
+    props: { project: p, prev: projects[i - 1] ?? null, next: projects[i + 1] ?? null },
+  }));
+}
+const { project: p, prev, next } = Astro.props;
+const inv = involvementLabels[p.involvement];
+const toc = [
+  ['problem', 'Business problem'],
+  ['role', 'My role'],
+  ['architecture', 'Architecture'],
+  ['workflow', 'Workflow'],
+  ['challenges', 'Challenges and approach'],
+  ['decisions', 'Engineering decisions'],
+  ['value', 'Why it matters'],
+];
+---
+<Base
+  title={`${p.title} | ${profile.name}`}
+  description={`${p.tagline} ${p.summary}`}
+  path={`projects/${p.slug}/`}
+>
+  <div class="wrap">
+    <section class="case-hero">
+      <p class="crumbs"><a href={`${url('/')}#projects`}>← All projects</a></p>
+      <span class={`badge ${p.involvement}`}>{inv.label}</span>
+      <h1 style="margin-top:14px">{p.title}</h1>
+      <p class="lead">{p.summary}</p>
+      <p class="muted" style="font-size:.92rem">{inv.note}</p>
+      <div class="chip-row" style="margin-top:14px">{p.stack.map((s) => <span class="chip">{s}</span>)}</div>
+    </section>
+
+    <div class="case-body">
+      <nav class="toc" aria-label="On this page">
+        <ul>{toc.map(([id, l]) => <li><a href={`#${id}`}>{l}</a></li>)}</ul>
+      </nav>
+
+      <div>
+        <section id="problem">
+          <h2>Business problem</h2>
+          <p>{p.problem}</p>
+          <h3>Challenges in the existing way of working</h3>
+          <ul>{p.challenges.map((c) => <li>{c}</li>)}</ul>
+        </section>
+
+        <section id="role">
+          <h2>My role</h2>
+          <ul>{p.role.map((r) => <li>{r}</li>)}</ul>
+        </section>
+
+        <section id="architecture">
+          <h2>Architecture</h2>
+          <ArchDiagram layers={p.layers} />
+        </section>
+
+        <section id="workflow">
+          <h2>Workflow</h2>
+          <FlowDiagram steps={p.workflow} label={`${p.title} workflow`} />
+        </section>
+
+        <section id="challenges">
+          <h2>Technical challenges and how I approach them</h2>
+          <div class="card" style="padding:8px 10px">
+            <table class="table">
+              <thead><tr><th scope="col">Challenge</th><th scope="col">Approach</th></tr></thead>
+              <tbody>{p.solved.map((s) => <tr><td>{s.challenge}</td><td>{s.approach}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="decisions">
+          <h2>Engineering decisions</h2>
+          <ul>{p.decisions.map((d) => <li>{d}</li>)}</ul>
+        </section>
+
+        <section id="value">
+          <h2>Why it matters</h2>
+          <ul>{p.value.map((v) => <li>{v}</li>)}</ul>
+          <p class="note">This is a high-level, anonymized description. It contains no patient data, source code, credentials or private architecture, and I have not attached made-up metrics.</p>
+        </section>
+      </div>
+    </div>
+
+    <nav class="pager" aria-label="More case studies">
+      {prev ? <a href={url(`/projects/${prev.slug}/`)}><span class="k">← Previous</span>{prev.title}</a> : <span></span>}
+      {next ? <a href={url(`/projects/${next.slug}/`)} style="text-align:right"><span class="k">Next →</span>{next.title}</a> : <span></span>}
+    </nav>
+  </div>
+</Base>
