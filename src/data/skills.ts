@@ -9,7 +9,7 @@ export const levels: Record<Level, { label: string; note: string }> = {
 export const skillGroups: { title: string; blurb: string; items: { name: string; level: Level }[] }[] = [
   {
     title: 'Frontend',
-    blurb: 'Complex clinical forms, scheduling views and documents.',
+    blurb: 'Complex forms, scheduling views and documents.',
     items: [
       { name: 'Angular', level: 'daily' },
       { name: 'TypeScript', level: 'daily' },
@@ -60,7 +60,7 @@ export const skillGroups: { title: string; blurb: string; items: { name: string;
       { name: 'Kafka', level: 'working' },
       { name: 'Service-to-service REST', level: 'working' },
       { name: 'Appointment / scheduling integration', level: 'working' },
-      { name: 'Clinical data synchronisation', level: 'working' },
+      { name: 'Cross-service data synchronisation', level: 'working' },
     ],
   },
   {

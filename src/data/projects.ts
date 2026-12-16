@@ -19,6 +19,7 @@ export interface Project {
   tagline: string;
   involvement: Involvement;
   summary: string;
+  transferable: string;
   problem: string;
   challenges: string[];
   role: string[];
@@ -40,6 +41,8 @@ export const projects: Project[] = [
     involvement: 'built',
     summary:
       'The operation theatre module of a hospital management system: how a surgical case is booked, prepared, performed and billed, seen by every role involved.',
+    transferable:
+      'Designing one consistent flow across scheduling, records and billing applies to any multi-role business process, such as logistics, banking or e-commerce operations.',
     problem:
       'A surgical case involves surgeons, anaesthetists, nurses, OT coordinators and billing staff. When scheduling, pre-operative checks, consent, intra-operative records and billing sit in separate tools, people re-enter data, status is unclear, and delays show up late.',
     challenges: [
@@ -92,6 +95,8 @@ export const projects: Project[] = [
     involvement: 'built',
     summary:
       'Screens and services that capture the pre-anaesthesia checkup (PAC) and the anesthesia record for a surgical patient.',
+    transferable:
+      'Long, rule-heavy forms with dependent fields and server-side validation appear in insurance, onboarding, compliance and any data-entry-heavy product.',
     problem:
       'Before surgery an anaesthetist reviews history, examination and risk, and decides fitness. The assessment is detailed, rule-heavy and needed again during the case. If it is hard to capture or find, doctors lose time and information goes missing.',
     challenges: [
@@ -143,6 +148,8 @@ export const projects: Project[] = [
     involvement: 'contributed',
     summary:
       'Calendar-based OT scheduling linked to the appointment service, with a path for emergency cases that must be scheduled outside the normal plan.',
+    transferable:
+      'Calendar views, resource booking and keeping a schedule consistent with another system apply to any booking, field-service or planning product.',
     problem:
       'Theatre time, surgeons, anaesthetists and equipment are limited. Planned lists change daily and emergencies arrive without notice. Coordinators need a clear calendar, and the clinical record must agree with it.',
     challenges: [
@@ -195,6 +202,8 @@ export const projects: Project[] = [
     involvement: 'contributed',
     summary:
       'Capturing patient consent and handling clinical documents: generating, printing, uploading and retrieving them.',
+    transferable:
+      'Generating documents, printing, file upload and linking files to the right record are common to HR, finance, legal and customer-service systems.',
     problem:
       'Surgery and anesthesia need documented patient consent, and many clinical documents have to be printed, signed, scanned and kept with the record. Paper and scattered files are slow to find and easy to lose.',
     challenges: [
@@ -246,6 +255,8 @@ export const projects: Project[] = [
     involvement: 'contributed',
     summary:
       'The set of services behind the application (clinical, appointment, inventory, notification, user management, file management) and the Kafka events that keep them consistent.',
+    transferable:
+      'Event-driven consistency and cross-service debugging apply to any system split into services, in any industry.',
     problem:
       'A hospital system is many services with their own data. A change in one place, such as a schedule status, has to reach the others reliably. When it does not, users see data that disagrees.',
     challenges: [
@@ -298,6 +309,8 @@ export const projects: Project[] = [
     involvement: 'contributed',
     summary:
       'Clinical orders raised during an OT case and the billing that follows from them.',
+    transferable:
+      'Orders, charges and rules that must match what actually happened apply to retail, insurance, subscription and invoicing systems.',
     problem:
       'Procedures, consumables and services used in theatre have to be ordered and charged correctly. Missing or wrong charges cause revenue loss and patient queries, so billing must follow what actually happened.',
     challenges: [
@@ -349,6 +362,8 @@ export const projects: Project[] = [
     involvement: 'exploration',
     summary:
       'My own practice of using AI assistants for code analysis, root-cause investigation and implementation planning on the hospital system.',
+    transferable:
+      'Using AI assistants to analyse code and plan changes, with human review, works on any codebase.',
     problem:
       'A large multi-service codebase takes time to learn. Finding the right file, service or event for a defect can take longer than fixing it.',
     challenges: [
@@ -391,7 +406,7 @@ export const projects: Project[] = [
     value: [
       'Faster orientation in unfamiliar code.',
       'Clearer plans and test cases.',
-      'A realistic basis for future healthcare AI ideas.',
+      'A realistic basis for applying AI in future products.',
     ],
   },
 ];

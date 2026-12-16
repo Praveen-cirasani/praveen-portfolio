@@ -8,7 +8,7 @@ export const experience = [
       'Developer on a hospital management system, working on the operation theatre and anesthesia modules.',
     contributions: [
       'Develop and maintain OT and anesthesia workflows across Angular screens and Spring Boot services.',
-      'Build responsive, reusable Angular components for clinical forms, scheduling views, documents and printing.',
+      'Build responsive, reusable Angular components for complex forms, scheduling views, documents and printing.',
       'Design and implement RESTful APIs with service-layer validations and business rules.',
       'Write and tune SQL and NoSQL queries against PostgreSQL and MongoDB.',
       'Analyse and resolve production issues that cross UI, API, database and Kafka events.',

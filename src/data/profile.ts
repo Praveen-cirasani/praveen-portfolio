@@ -9,44 +9,45 @@ export const profile = {
   github: 'https://github.com/Praveen-cirasani',
   resumeFile: 'Praveen_Cirasani_Resume.pdf',
   siteUrl: 'https://praveen-cirasani.github.io/praveen-portfolio/',
-  title: 'Praveen Kumar Cirasani | Full-Stack Software Engineer, Healthcare Systems',
+  title: 'Praveen Kumar Cirasani | Full-Stack Software Engineer',
   description:
-    'Full-stack software engineer building operation theatre and anesthesia workflows for hospital management systems with Angular, Spring Boot, PostgreSQL, MongoDB and Kafka. Bangalore, India.',
+    'Full-stack software engineer (Angular, Spring Boot, PostgreSQL, MongoDB, Kafka) who builds dependable, rule-heavy enterprise applications end to end. Currently working on healthcare software. Bangalore, India.',
 };
 
 export const hero = {
-  eyebrow: `Software Developer · ${profile.employer}`,
-  headline: 'I build the software behind hospital operation theatres.',
+  eyebrow: 'Full-Stack Software Engineer · Bangalore, India',
+  headline: 'I build dependable enterprise web applications, end to end.',
   intro:
-    'Full-stack engineer working across Angular, Spring Boot, PostgreSQL, MongoDB and Kafka on OT and anesthesia workflows: scheduling, pre-anaesthesia checks, consent, clinical orders and billing.',
+    'Full-stack engineer working across Angular, Spring Boot, PostgreSQL, MongoDB and Kafka. I turn complex business rules into clear screens, solid APIs and data that stays consistent. Today that work is in healthcare software, and the skills carry to any domain.',
   glance: [
-    { label: 'Role', value: 'Full-Stack Software Developer' },
-    { label: 'Domain', value: 'Hospital management: OT and anesthesia' },
+    { label: 'Role', value: 'Full-Stack Software Engineer' },
+    { label: 'Currently', value: `Healthcare software at ${profile.employer}` },
     { label: 'Stack', value: 'Angular · Spring Boot · PostgreSQL · MongoDB · Kafka' },
-    { label: 'Focus', value: 'Clinical workflows, integrations, root-cause debugging' },
+    { label: 'Strengths', value: 'Complex workflows, integrations, root-cause debugging' },
   ],
-  journeyTitle: 'A surgical case, end to end',
-  journeySub: 'The workflows I work on',
+  journeyTitle: 'From requirement to production',
+  journeySub: 'How I take any feature through',
   journey: [
-    'OT scheduling',
-    'Pre-anaesthesia checkup (PAC)',
-    'Patient consent',
-    'Anesthesia and clinical records',
-    'Orders and OT billing',
-    'Patient transfer to ward',
+    'Understand the business need',
+    'Design the API and data',
+    'Build reusable UI components',
+    'Integrate services and events',
+    'Test, review and release',
+    'Support it in production',
   ],
 };
 
 export const about = {
+  title: 'A full-stack engineer who learns a domain quickly',
   paragraphs: [
-    'I am a full-stack developer who works on enterprise hospital software, mostly the operation theatre (OT) and anesthesia modules. I work on the Angular screens that clinicians use and on the Spring Boot services and databases behind them.',
-    'My day-to-day is the part of the job that is hard to see from outside: a form that must behave differently by procedure, a schedule that has to stay consistent with clinical status, a defect that only shows up when two services disagree. I like tracing those problems across UI, API, database and events until the cause is clear.',
-    'Before software I worked in insurance operations for US clients, where one wrong rating input changes a quote. That job is where my habit of validating data and checking edge cases comes from.',
+    'I am a full-stack developer. I build the screens people use and the services and databases behind them, mainly with Angular, Spring Boot, PostgreSQL and MongoDB.',
+    'I am strongest on applications full of business rules: many roles, many states, lots of validation, and several services that must agree with each other. I like tracing a problem across UI, API, database and events until the cause is clear.',
+    'I have already learned two very different domains. Before software I worked in US insurance operations, where one wrong rating input changes a quote. Today I work on healthcare software, in operation theatre and anesthesia workflows. I treat a new domain as something to learn properly, then build in.',
   ],
   philosophy: [
     {
-      title: 'Learn the clinical workflow first',
-      text: 'Code that ignores how an anaesthetist or OT nurse actually works gets bypassed. I read the workflow before I touch the component.',
+      title: 'Learn the business workflow first',
+      text: 'Code that ignores how people actually work gets bypassed. I read the workflow before I touch the component.',
     },
     {
       title: 'Find the layer that owns the defect',
@@ -58,18 +59,18 @@ export const about = {
     },
     {
       title: 'Keep reusable components plain',
-      text: 'Clinical forms repeat. Small, predictable Angular components are cheaper to review, test and fix than clever ones.',
+      text: 'Forms and lists repeat. Small, predictable components are cheaper to review, test and fix than clever ones.',
     },
   ],
   different: [
-    'I understand hospital workflows, not just hospital screens: OT, anesthesia, consent, orders and billing.',
     'I work end to end: Angular, Spring Boot, SQL and NoSQL, and Kafka events, so I can follow a defect across all of them.',
+    'I have shipped in complex domains (healthcare, and insurance operations before that) and picked each one up on the job.',
     'I bring process discipline from insurance operations, where data accuracy is the job.',
     'I use AI assistants deliberately for analysis and planning, and I am clear about what is practice and what is experiment.',
   ],
   value: [
-    'Ramp up quickly on complex, rule-heavy business applications.',
-    'Own a module from requirement to production support.',
+    'Ramp up quickly on complex, rule-heavy business applications in any industry.',
+    'Own a feature from requirement to production support.',
     'Debug across services instead of stopping at a team boundary.',
     'Write clear plans and test cases, not just code.',
   ],
@@ -78,7 +79,7 @@ export const about = {
 export const capabilities = [
   {
     title: 'Problem-solving',
-    text: 'I break a vague report ("the schedule shows the wrong status") into the smallest testable question, then confirm the cause before changing anything.',
+    text: 'I break a vague report ("the status looks wrong") into the smallest testable question, then confirm the cause before changing anything.',
   },
   {
     title: 'Debugging',
@@ -86,7 +87,7 @@ export const capabilities = [
   },
   {
     title: 'System integration',
-    text: 'Clinical, appointment, user management, file and notification services that communicate over REST and Kafka events and must stay in sync.',
+    text: 'Several services that communicate over REST and Kafka events and must stay in sync. I have worked with this in a multi-service healthcare platform.',
   },
   {
     title: 'Architecture understanding',
@@ -97,7 +98,7 @@ export const capabilities = [
     text: 'Reading query plans, trimming payloads and fixing slow screens at the layer that causes the slowness. I do not quote percentages I cannot back up.',
   },
   {
-    title: 'End-to-end workflow delivery',
+    title: 'End-to-end delivery',
     text: 'From requirement analysis through UI, API, database change, testing and release, alongside QA, product and senior developers.',
   },
 ];

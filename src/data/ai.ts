@@ -1,5 +1,5 @@
 export const aiIntro =
-  'I use AI assistants as engineering tools and I am exploring where they could help in healthcare software. This page separates what I actually do from what I am trying and what is only an idea.';
+  'I use AI assistants as engineering tools and I am exploring where they could help in enterprise software, healthcare included. This page separates what I actually do from what I am trying and what is only an idea.';
 
 export const aiColumns = [
   {
@@ -24,7 +24,7 @@ export const aiColumns = [
   },
   {
     key: 'ideas',
-    title: 'Ideas for healthcare AI',
+    title: 'Ideas for applying AI',
     tag: 'Concepts only, nothing implemented',
     items: [
       'Drafting clinical documentation for a clinician to review and sign.',

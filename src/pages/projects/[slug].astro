@@ -21,6 +21,7 @@ const toc = [
   ['workflow', 'Workflow'],
   ['challenges', 'Challenges and approach'],
   ['decisions', 'Engineering decisions'],
+  ['transfer', 'Beyond healthcare'],
   ['value', 'Why it matters'],
 ];
 ---
@@ -80,6 +81,11 @@ const toc = [
         <section id="decisions">
           <h2>Engineering decisions</h2>
           <ul>{p.decisions.map((d) => <li>{d}</li>)}</ul>
+        </section>
+
+        <section id="transfer">
+          <h2>Where this applies beyond healthcare</h2>
+          <p>{p.transferable}</p>
         </section>
 
         <section id="value">
